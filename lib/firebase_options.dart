@@ -17,7 +17,10 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      return web;
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -49,22 +52,11 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBU2KdH2gIGuXYGUCGVEE-nFOkX3FqH3lE',
-    appId: '1:795338384836:web:9dd0e8b350530150fbb091',
-    messagingSenderId: '795338384836',
-    projectId: 'chatsapp-1ad35',
-    authDomain: 'chatsapp-1ad35.firebaseapp.com',
-    storageBucket: 'chatsapp-1ad35.firebasestorage.app',
-    measurementId: 'G-R0Y8LGTYM4',
-  );
-
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAii4mHoDAd7wORmihjRezl188ZSfX_lRc',
-    appId: '1:795338384836:android:d476aa5027223b8cfbb091',
-    messagingSenderId: '795338384836',
-    projectId: 'chatsapp-1ad35',
-    storageBucket: 'chatsapp-1ad35.firebasestorage.app',
+    apiKey: 'AIzaSyAQ1M1l7XBhP-bvUkGmcvrL3eGLBwy1L_Q',
+    appId: '1:807445320489:android:6790da1c39e8902d645d38',
+    messagingSenderId: '807445320489',
+    projectId: 'auth-sample-281a0',
+    storageBucket: 'auth-sample-281a0.firebasestorage.app',
   );
-
 }

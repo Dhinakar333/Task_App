@@ -1,7 +1,7 @@
-import 'package:chatsapp/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
+import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -13,6 +13,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final nameCtrl = TextEditingController();
   final emailCtrl = TextEditingController();
   final passCtrl = TextEditingController();
+  String selectedRole = "employee";
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -27,77 +28,83 @@ class _RegisterScreenState extends State<RegisterScreen> {
           key: _formKey,
           child: SingleChildScrollView(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SizedBox(height: 70,),
-                Text("Welcome to"),
-                Image.asset("assets/chatsapplogo.png",height: 150,width: 150,),
-                // Text(
-                //   "ChatsApp",
-                //   style: TextStyle(
-                //     fontSize: 34,
-                //     fontWeight: FontWeight.bold,
-                //     color: Colors.blue.shade700,
-                //   ),
-                // ),
-                Text(
-                  "Where conversations never end.",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey.shade600,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-                const SizedBox(height: 30),
+                const SizedBox(height: 50),
+                Image.asset("assets/taskapp.png", height: 150, width: 150),
+
+                Text("Register",style: TextStyle(
+                color: Colors.blue,
+                  fontSize: 22,
+                  letterSpacing: 5
+                ),),
+                const SizedBox(height: 20),
                 TextFormField(
                   controller: nameCtrl,
-                  decoration: InputDecoration(
-                      labelText: 'Name',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),),
+                  decoration: InputDecoration(labelText: 'Name',
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),),
                   validator: (v) => v == null || v.isEmpty ? 'Enter name' : null,
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 TextFormField(
                   controller: emailCtrl,
-                  decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      labelText: 'Email'),
+                  decoration:  InputDecoration(labelText: 'Email',
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),),
                   validator: (v) => v == null || v.isEmpty ? 'Enter email' : null,
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 TextFormField(
                   controller: passCtrl,
-                  decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      labelText: 'Password'),
+                  decoration:  InputDecoration(labelText: 'Password',
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),),
                   obscureText: true,
                   validator: (v) => v == null || v.length < 6 ? '6+ chars' : null,
                 ),
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String>(
+                  value: selectedRole,
+                  decoration:  InputDecoration(labelText: "Role",
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),),
+                  items: ["employee"]
+                      .map((role) => DropdownMenuItem(value: role, child: Text(role)))
+                      .toList(),
+                  onChanged: (val) => setState(() => selectedRole = val!),
+                ),
                 const SizedBox(height: 16),
                 ElevatedButton(
+                  style: ButtonStyle(backgroundColor: WidgetStatePropertyAll(Colors.blue)),
                   onPressed: () async {
                     if (!_formKey.currentState!.validate()) return;
-                    await auth.signup(nameCtrl.text.trim(), emailCtrl.text.trim(), passCtrl.text.trim());
+                    await auth.signup(
+                      nameCtrl.text.trim(),
+                      emailCtrl.text.trim(),
+                      passCtrl.text.trim(),
+                      selectedRole,
+                    );
                     if (auth.error != null) {
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(auth.error!)));
                     } else {
                       Navigator.pop(context);
                     }
                   },
-                  child: const Text('Sign Up'),
+                  child: const Text("Sign Up",style: TextStyle(
+                  color: Colors.white,
+                  ),),
                 ),
-                TextButton(onPressed: (){
-                  Navigator.push(context,
-                      MaterialPageRoute(
-                          builder: (context)=>LoginScreen()));
-                }, child: Text("Already have account?"))
+                SizedBox(height: 20,),
+                GestureDetector(
+                  onTap: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text("Already have an account? ",style: TextStyle(
+                          color: Colors.black
+                      )),
+                      const Text("Login",style: TextStyle(
+                        color: Colors.blue
+                      )),
+                    ],
+                  ),
+                )
               ],
             ),
           ),

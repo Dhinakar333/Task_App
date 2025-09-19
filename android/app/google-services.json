@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "795338384836",
-    "project_id": "chatsapp-1ad35",
-    "storage_bucket": "chatsapp-1ad35.firebasestorage.app"
+    "project_number": "807445320489",
+    "project_id": "auth-sample-281a0",
+    "storage_bucket": "auth-sample-281a0.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:795338384836:android:246eaf6bc2a65861fbb091",
+        "mobilesdk_app_id": "1:807445320489:android:903ccc23bb9c0717645d38",
         "android_client_info": {
-          "package_name": "chatsapp.com"
+          "package_name": "com.example.assigning_task_app"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAii4mHoDAd7wORmihjRezl188ZSfX_lRc"
+          "current_key": "AIzaSyAQ1M1l7XBhP-bvUkGmcvrL3eGLBwy1L_Q"
         }
       ],
       "services": {
@@ -26,15 +26,15 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:795338384836:android:601f5a5759b1b2cdfbb091",
+        "mobilesdk_app_id": "1:807445320489:android:f394673c7bcf3092645d38",
         "android_client_info": {
-          "package_name": "com.example.chat_app"
+          "package_name": "com.example.auth_example"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAii4mHoDAd7wORmihjRezl188ZSfX_lRc"
+          "current_key": "AIzaSyAQ1M1l7XBhP-bvUkGmcvrL3eGLBwy1L_Q"
         }
       ],
       "services": {
@@ -45,15 +45,15 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:795338384836:android:d476aa5027223b8cfbb091",
+        "mobilesdk_app_id": "1:807445320489:android:6790da1c39e8902d645d38",
         "android_client_info": {
-          "package_name": "com.example.chatsapp"
+          "package_name": "com.example.task_app"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAii4mHoDAd7wORmihjRezl188ZSfX_lRc"
+          "current_key": "AIzaSyAQ1M1l7XBhP-bvUkGmcvrL3eGLBwy1L_Q"
         }
       ],
       "services": {

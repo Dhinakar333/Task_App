@@ -4,13 +4,13 @@ import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'providers/auth_provider.dart';
-import 'providers/chat_provider.dart';
 import 'screens/login_screen.dart';
-import 'screens/users_list_screen.dart';
+import 'screens/admin_dashboard.dart';
+import 'screens/task_list_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform); // or Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -21,16 +21,12 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => ChatProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'ChatsApp',
+        title: 'Task Assignment App',
         theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
         home: const Root(),
-        routes: {
-          UsersListScreen.routeName: (_) => const UsersListScreen(),
-        },
       ),
     );
   }
@@ -46,7 +42,12 @@ class Root extends StatelessWidget {
     } else if (auth.user == null) {
       return const LoginScreen();
     } else {
-      return const UsersListScreen();
+      // Decide screen based on role
+      if (auth.role == "admin") {
+        return const AdminDashboard();
+      } else {
+        return const TaskListScreen();
+      }
     }
   }
 }
